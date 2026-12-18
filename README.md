@@ -28,7 +28,7 @@
 
 ## Installation
 
-Requires Node 16 (see `.nvmrc`).
+Requires Node 22 (see `.nvmrc`). The project is ESM (`"type": "module"`), so relative imports in `src` and `test` need a `.js` extension.
 
 ```bash
 $ nvm use

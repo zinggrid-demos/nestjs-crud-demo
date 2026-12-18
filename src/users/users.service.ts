@@ -1,9 +1,9 @@
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
-import { CreateUserDto } from './dto/create-user.dto';
-import { UpdateUserDto } from './dto/update-user.dto';
-import { User, UserDocument } from './schemas/user.schema';
+import { CreateUserDto } from './dto/create-user.dto.js';
+import { UpdateUserDto } from './dto/update-user.dto.js';
+import { User, UserDocument } from './schemas/user.schema.js';
 
 @Injectable()
 export class UsersService {
@@ -21,21 +21,19 @@ export class UsersService {
   }
 
   async findOne(id: string): Promise<User> {
-    return this.userModel.findOne({_id: id}).exec();
+    return this.userModel.findOne({ _id: id }).exec();
   }
 
   async update(id: string, updateUserDto: UpdateUserDto) {
     return this.userModel.findByIdAndUpdate(id, updateUserDto).exec();
   }
-  
+
   async updateCell(id: string, updateUserDto: UpdateUserDto) {
     return this.userModel.findByIdAndUpdate(id, updateUserDto).exec();
   }
 
   async remove(id: string) {
-    const deleted = await this.userModel
-    .findByIdAndRemove({_id: id})
-    .exec();
+    const deleted = await this.userModel.findByIdAndDelete({ _id: id }).exec();
     return deleted;
   }
 }

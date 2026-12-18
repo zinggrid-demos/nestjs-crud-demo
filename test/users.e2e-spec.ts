@@ -1,11 +1,11 @@
 import { Test } from '@nestjs/testing';
 import { INestApplication } from '@nestjs/common';
 import { getModelToken } from '@nestjs/mongoose';
-import * as request from 'supertest';
-import { UsersController } from '../src/users/users.controller';
-import { UsersService } from '../src/users/users.service';
-import { User } from '../src/users/schemas/user.schema';
-import { FakeUserModel } from './helpers/fake-user.model';
+import request from 'supertest';
+import { UsersController } from '../src/users/users.controller.js';
+import { UsersService } from '../src/users/users.service.js';
+import { User } from '../src/users/schemas/user.schema.js';
+import { FakeUserModel } from './helpers/fake-user.model.js';
 
 /**
  * The ZingGrid in public/index.html loads its rows from GET /api/users and
@@ -16,7 +16,8 @@ import { FakeUserModel } from './helpers/fake-user.model';
 describe('Users CRUD and grid data (e2e)', () => {
   let app: INestApplication;
   const http = () => request(app.getHttpServer());
-  const gridRows = async () => (await http().get('/api/users').expect(200)).body;
+  const gridRows = async () =>
+    (await http().get('/api/users').expect(200)).body;
 
   beforeAll(async () => {
     const moduleRef = await Test.createTestingModule({
@@ -40,7 +41,10 @@ describe('Users CRUD and grid data (e2e)', () => {
   });
 
   it('POST adds a row to the grid', async () => {
-    const res = await http().post('/api/users').send({ name: 'Ada', age: 36 }).expect(201);
+    const res = await http()
+      .post('/api/users')
+      .send({ name: 'Ada', age: 36 })
+      .expect(201);
     expect(res.body).toMatchObject({ name: 'Ada', age: 36 });
 
     const rows = await gridRows();
@@ -49,13 +53,17 @@ describe('Users CRUD and grid data (e2e)', () => {
   });
 
   it('GET /:id returns a single row', async () => {
-    const { body } = await http().post('/api/users').send({ name: 'Ada', age: 36 });
+    const { body } = await http()
+      .post('/api/users')
+      .send({ name: 'Ada', age: 36 });
     const res = await http().get(`/api/users/${body._id}`).expect(200);
     expect(res.body).toMatchObject({ name: 'Ada' });
   });
 
   it('PUT (grid cell edit) updates the row in the grid', async () => {
-    const { body } = await http().post('/api/users').send({ name: 'Ada', age: 36 });
+    const { body } = await http()
+      .post('/api/users')
+      .send({ name: 'Ada', age: 36 });
 
     await http().put(`/api/users/${body._id}`).send({ age: 37 }).expect(200);
 
@@ -65,9 +73,14 @@ describe('Users CRUD and grid data (e2e)', () => {
   });
 
   it('PATCH updates the row in the grid', async () => {
-    const { body } = await http().post('/api/users').send({ name: 'Ada', age: 36 });
+    const { body } = await http()
+      .post('/api/users')
+      .send({ name: 'Ada', age: 36 });
 
-    await http().patch(`/api/users/${body._id}`).send({ name: 'Ada L.' }).expect(200);
+    await http()
+      .patch(`/api/users/${body._id}`)
+      .send({ name: 'Ada L.' })
+      .expect(200);
 
     expect(await gridRows()).toEqual([
       expect.objectContaining({ _id: body._id, name: 'Ada L.', age: 36 }),
@@ -75,8 +88,10 @@ describe('Users CRUD and grid data (e2e)', () => {
   });
 
   it('DELETE removes the row from the grid and leaves the others', async () => {
-    const a = (await http().post('/api/users').send({ name: 'Ada', age: 36 })).body;
-    const b = (await http().post('/api/users').send({ name: 'Linus', age: 52 })).body;
+    const a = (await http().post('/api/users').send({ name: 'Ada', age: 36 }))
+      .body;
+    const b = (await http().post('/api/users').send({ name: 'Linus', age: 52 }))
+      .body;
 
     await http().delete(`/api/users/${a._id}`).expect(200);
 
@@ -86,7 +101,9 @@ describe('Users CRUD and grid data (e2e)', () => {
   });
 
   it('full lifecycle keeps the grid in sync at every step', async () => {
-    const { body } = await http().post('/api/users').send({ name: 'Ada', age: 36 });
+    const { body } = await http()
+      .post('/api/users')
+      .send({ name: 'Ada', age: 36 });
     expect((await gridRows()).map((r: any) => r.name)).toEqual(['Ada']);
 
     await http().put(`/api/users/${body._id}`).send({ name: 'Grace' });

@@ -1,8 +1,8 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { getModelToken } from '@nestjs/mongoose';
-import { UsersService } from './users.service';
-import { User } from './schemas/user.schema';
-import { FakeUserModel } from '../../test/helpers/fake-user.model';
+import { UsersService } from './users.service.js';
+import { User } from './schemas/user.schema.js';
+import { FakeUserModel } from '../../test/helpers/fake-user.model.js';
 
 describe('UsersService', () => {
   let service: UsersService;
@@ -64,7 +64,10 @@ describe('UsersService', () => {
 
       await service.update(_id, { age: 37 });
 
-      expect(await service.findOne(_id)).toMatchObject({ name: 'Ada', age: 37 });
+      expect(await service.findOne(_id)).toMatchObject({
+        name: 'Ada',
+        age: 37,
+      });
     });
 
     it('updateCell behaves the same as update', async () => {
@@ -72,7 +75,10 @@ describe('UsersService', () => {
 
       await service.updateCell(_id, { name: 'Ada L.' });
 
-      expect(await service.findOne(_id)).toMatchObject({ name: 'Ada L.', age: 36 });
+      expect(await service.findOne(_id)).toMatchObject({
+        name: 'Ada L.',
+        age: 36,
+      });
     });
 
     it('returns null for an unknown id', async () => {

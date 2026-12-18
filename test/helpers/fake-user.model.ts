@@ -30,7 +30,9 @@ export class FakeUserModel {
   }
 
   static findOne(filter: { _id: string }) {
-    return exec(() => copy(FakeUserModel.docs.find((d) => d._id === filter._id)));
+    return exec(() =>
+      copy(FakeUserModel.docs.find((d) => d._id === filter._id)),
+    );
   }
 
   // Like mongoose, returns the document as it was BEFORE the update.
@@ -45,7 +47,7 @@ export class FakeUserModel {
   }
 
   // The service passes `{ _id }`; real mongoose accepts a plain id too.
-  static findByIdAndRemove(id: string | { _id: string }) {
+  static findByIdAndDelete(id: string | { _id: string }) {
     return exec(() => {
       const key = typeof id === 'string' ? id : id._id;
       const i = FakeUserModel.docs.findIndex((d) => d._id === key);

@@ -1,15 +1,16 @@
+import { jest } from '@jest/globals';
 import { Test, TestingModule } from '@nestjs/testing';
-import { UsersController } from './users.controller';
-import { UsersService } from './users.service';
+import { UsersController } from './users.controller.js';
+import { UsersService } from './users.service.js';
 
 describe('UsersController', () => {
   let controller: UsersController;
   const service = {
-    create: jest.fn(),
-    findAll: jest.fn(),
-    findOne: jest.fn(),
-    update: jest.fn(),
-    remove: jest.fn(),
+    create: jest.fn<(...args: any[]) => any>(),
+    findAll: jest.fn<(...args: any[]) => any>(),
+    findOne: jest.fn<(...args: any[]) => any>(),
+    update: jest.fn<(...args: any[]) => any>(),
+    remove: jest.fn<(...args: any[]) => any>(),
   };
 
   beforeEach(async () => {

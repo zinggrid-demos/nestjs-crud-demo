@@ -1,18 +1,21 @@
 import { Module } from '@nestjs/common';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
-import { UsersModule } from './users/users.module';
+import { AppController } from './app.controller.js';
+import { AppService } from './app.service.js';
+import { UsersModule } from './users/users.module.js';
 import { MongooseModule } from '@nestjs/mongoose';
 import { ServeStaticModule } from '@nestjs/serve-static';
-import { join } from 'path';
+import { fileURLToPath } from 'url';
 
 @Module({
   imports: [
-    UsersModule, 
+    UsersModule,
     MongooseModule.forRoot(
       process.env.MONGODB_URI || 'mongodb://localhost:27017/test',
     ),
-    ServeStaticModule.forRoot({rootPath: join(__dirname, '..', 'public'), exclude: ['/api*']}),
+    ServeStaticModule.forRoot({
+      rootPath: fileURLToPath(new URL('../public', import.meta.url)),
+      exclude: ['/api*'],
+    }),
   ],
   controllers: [AppController],
   providers: [AppService],
