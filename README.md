@@ -28,16 +28,30 @@
 
 ## Installation
 
+Requires Node 16 (see `.nvmrc`).
+
 ```bash
+$ nvm use
 $ npm install
 ```
 
+## Configuration
+
+The MongoDB connection string is read from `MONGODB_URI`. Copy `.env.example` to `.env` and set it. If unset, the app uses `mongodb://localhost:27017/test` (the `docker-compose` database). `.env` is gitignored but is uploaded by `gcloud app deploy`.
+
 ## Running the app
+
+`npm run start` and `npm run start:prod` run the compiled `dist/main.js`, so build first:
+
+```bash
+$ npm run build
+```
 
 ```bash
 # development
 Run docker
 $ npm run start:docker
+$ npm run build
 $ npm run start
 
 # watch mode

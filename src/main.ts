@@ -1,6 +1,6 @@
+import 'dotenv/config'; // must load before AppModule reads process.env
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
-import 'dotenv/config';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);

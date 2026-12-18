@@ -9,8 +9,9 @@ import { join } from 'path';
 @Module({
   imports: [
     UsersModule, 
-    // MongooseModule.forRoot('mongodb://localhost:27017/test'),
-    MongooseModule.forRoot('mongodb+srv://zingsoft:ZingDad1@cluster0.hnmzy.mongodb.net/?retryWrites=true&w=majority'),
+    MongooseModule.forRoot(
+      process.env.MONGODB_URI || 'mongodb://localhost:27017/test',
+    ),
     ServeStaticModule.forRoot({rootPath: join(__dirname, '..', 'public'), exclude: ['/api*']}),
   ],
   controllers: [AppController],
